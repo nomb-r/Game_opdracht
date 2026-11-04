@@ -1,7 +1,9 @@
 import random
 import os
-from enemies import Ghost_knight, Mini_boss
+from combat import combat
+from enemies import enemies
 from player import get_health, get_damage, take_damage
+
 
 def main_menu():
     os.system("cls")
@@ -24,17 +26,19 @@ def main_menu():
 
     if choice == 1:
         start_game()
-        
+
     elif choice == 2:
         credits()
 
     elif choice == 3:
         exit()
 
+
 def start_game():
     os.system("cls")
     start_room()
     hallway()
+
 
 def credits():
     os.system("cls")
@@ -49,6 +53,7 @@ def credits():
     print()
     print("===========================================")
 
+
 def start_room():
     os.system("cls")
     has_key = False
@@ -61,7 +66,7 @@ def start_room():
     print("===========================================\n")
 
     while True:
-        
+
         choices = ["Check the desk", "Check the box", "Open the door", "Exit"]
 
         choices_number = 0
@@ -89,6 +94,7 @@ def start_room():
         elif choice == 4:
             return
 
+
 def check_desk():
     os.system("cls")
 
@@ -106,6 +112,7 @@ def check_desk():
     else:
         print("You leave the letter alone.")
 
+
 def check_box(has_key):
     os.system("cls")
 
@@ -118,14 +125,14 @@ def check_box(has_key):
         print("The box is empty. You already took the key.")
         print("===========================================")
         return has_key
- 
+
     print("You see a key in the box.")
 
     choice = input("Do you want to take the key? (yes/no): ")
 
     if choice == "yes":
-         has_key = True
-         print("You take the key.")
+        has_key = True
+        print("You take the key.")
 
     else:
         print("You leave the key in the box.")
@@ -135,6 +142,7 @@ def check_box(has_key):
     return has_key
 
 # # Thomas
+
 
 def open_door(has_key):
     os.system("cls")
@@ -163,6 +171,7 @@ def open_door(has_key):
 
 # # Thomas
 
+
 def hallway():
     os.system("cls")
 
@@ -178,7 +187,7 @@ def hallway():
         choices = ["First door", "Second door", "Third door", "Exit"]
 
         choices_number = 0
-    
+
         for item in choices:
             choices_number += 1
             print(f"{choices_number}. {item}")
@@ -186,15 +195,16 @@ def hallway():
         print("-------------------------------------------")
 
         choice = int(input("Choose a door: "))
-        
+
         if choice == 1:
             First_door()
-                
+
         elif choice == 2:
             Second_door()
 
         elif choice == 3:
             Third_door()
+
 
 def First_door():
     os.system("cls")
@@ -238,12 +248,13 @@ def First_door():
                 break
 
             take_damage(knight_damage)
- 
+
             print("The Ghost Knight attacks you!")
 
         elif choice == "2":
             print("You cannot escape!")
-        
+
+
 def Second_door():
     os.system("cls")
 
@@ -256,7 +267,7 @@ def Second_door():
     print("===========================================")
 
     choice = input("Do you want to read the writing? (yes/no): ")
-    
+
     if choice == "yes":
         print("-------------------------------------------")
         print("Sometimes the way forward is backwards.")
@@ -266,6 +277,7 @@ def Second_door():
 
     else:
         print("You ignore the writing.")
+
 
 def Third_door():
     os.system("cls")
@@ -277,9 +289,9 @@ def Third_door():
     print("You walk into the room.")
     print("At the end of the room is a big door with some sort of lock.")
     print("===========================================")
-        
+
     choice = input("Do you want to inspect the lock? (yes/no): ")
-    
+
     if choice == "yes":
         print("-------------------------------------------")
         print("The lock needs a 3 digit code.")
@@ -298,7 +310,8 @@ def Third_door():
 
     else:
         print("You leave the lock alone.")
-        
+
+
 def mini_boss():
     os.system("cls")
 
@@ -343,5 +356,6 @@ def mini_boss():
 
         elif choice == "2":
             print("You cannot escape!")
+
 
 main_menu()

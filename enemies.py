@@ -1,22 +1,25 @@
-def Ghost_knight():
+enemies = {
+    "Ghost Knight": {
+        "health": 20,
+        "damage": 5
+    },
+    "Mini Boss": {
+        "health": 50,
+        "damage": 10
+    },
+    "Skeleton": {
+        "health": 15,
+        "damage": 3
+    }
+}
 
-    health = 20
-    damage = 5
 
-    print("A knight appears!")
-    print(f"Ghost Knight's health: {health}")
-    print(f"Ghost Knight's damage: {damage}")
+def show_enemy(enemy_name):
 
-    return health, damage
+    enemy = enemies[enemy_name]
 
+    print(f"A {enemy_name} appears!")
+    print(f"{enemy_name}'s health: {enemy['health']}")
+    print(f"{enemy_name}'s damage: {enemy['damage']}")
 
-def Mini_boss():
-
-    health = 50
-    damage = 10
-
-    print("A powerful enemy appears!")
-    print(f"Mini Boss's health: {health}")
-    print(f"Mini Boss's damage: {damage}")
-
-    return health, damage
+    return enemy['health'], enemy['damage']
