@@ -1,8 +1,5 @@
-import random
 import os
 from combat import combat
-from enemies import enemies
-from player import get_health, get_damage, take_damage
 
 
 def main_menu():
@@ -220,39 +217,7 @@ def First_door():
     print("The corpse suddenly comes to life!")
     print("===========================================")
 
-    knight_health, knight_damage = Ghost_knight()
-
-    while knight_health > 0:
-
-        print("-------------------------------------------")
-        print("                 COMBAT")
-        print("-------------------------------------------")
-        print(f"Your health:         {get_health()}")
-        print(f"Ghost Knight health: {knight_health}")
-        print("-------------------------------------------")
-        print("1. Attack")
-        print("2. Run")
-        print("-------------------------------------------")
-
-        choice = input("Choose: ")
-
-        if choice == "1":
-            knight_health -= get_damage()
-
-            print("\nYou attack the Ghost Knight!")
-
-            if knight_health <= 0:
-                print("===========================================")
-                print("       YOU DEFEATED THE GHOST KNIGHT!")
-                print("===========================================")
-                break
-
-            take_damage(knight_damage)
-
-            print("The Ghost Knight attacks you!")
-
-        elif choice == "2":
-            print("You cannot escape!")
+    combat("Ghost Knight")
 
 
 def Second_door():
@@ -323,39 +288,7 @@ def mini_boss():
     print("Something is waiting for you...")
     print("===========================================")
 
-    boss_health, boss_damage = Mini_boss()
-
-    while boss_health > 0:
-
-        print("-------------------------------------------")
-        print("                 COMBAT")
-        print("-------------------------------------------")
-        print(f"Your health:      {get_health()}")
-        print(f"Mini Boss health: {boss_health}")
-        print("-------------------------------------------")
-        print("1. Attack")
-        print("2. Run")
-        print("-------------------------------------------")
-
-        choice = input("Choose: ")
-
-        if choice == "1":
-            boss_health -= get_damage()
-
-            print("\nYou attack the Mini Boss!")
-
-            if boss_health <= 0:
-                print("===========================================")
-                print("         YOU DEFEATED THE MINI BOSS!")
-                print("===========================================")
-                break
-
-            take_damage(boss_damage)
-
-            print("The Mini Boss attacks you!")
-
-        elif choice == "2":
-            print("You cannot escape!")
+    combat("Mini_boss")
 
 
 main_menu()

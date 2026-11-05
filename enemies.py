@@ -12,14 +12,3 @@ enemies = {
         "damage": 3
     }
 }
-
-
-def show_enemy(enemy_name):
-
-    enemy = enemies[enemy_name]
-
-    print(f"A {enemy_name} appears!")
-    print(f"{enemy_name}'s health: {enemy['health']}")
-    print(f"{enemy_name}'s damage: {enemy['damage']}")
-
-    return enemy['health'], enemy['damage']
