@@ -1,38 +1,56 @@
-def combat(enemy, player):
+class Combat:
 
-    print(f"A {enemy.name} appears")
-    print(f"{enemy.name}'s health: {enemy.health}")
-    print(f"{enemy.name}'s damage: {enemy.damage}")
+    def __init__(self, player, enemy):
 
-    while enemy.health > 0:
+        self.player = player
+        self.enemy = enemy
+
+    def start(self):
+
+        self.show_intro()
+
+        while self.enemy.health > 0:
+            self.show_status()
+
+            choice = input("Choose: ")
+
+            if choice == "1":
+                self.attack()
+
+            elif choice == "2":
+                print("You cannot escape!")
+
+    def show_intro(self):
+
+        print(f"A {self.enemy.name} appears")
+        print(f"{self.enemy.name}'s health: {self.enemy.health}")
+        print(f"{self.enemy.name}'s damage: {self.enemy.damage}")
+
+    def show_status(self):
 
         print("-------------------------------------------")
         print("                 COMBAT")
         print("-------------------------------------------")
-        print(f"Your health: {player.health}")
-        print(f"{enemy.name} health: {enemy.health}")
+        print(f"Your health: {self.player.health}")
+        print(f"{self.enemy.name} health: {self.enemy.health}")
         print("-------------------------------------------")
         print("1. Attack")
         print("2. Run")
         print("-------------------------------------------")
 
-        choice = input("Choose: ")
+    def attack(self):
 
-        if choice == "1":
+        # player attacks
+        self.enemy.take_damage(self.player.damage)
+        print(f"\nYou attack the {self.enemy.name}")
 
-            enemy.health -= player.damage
+        # Is the enemy dead check
+        if self.enemy.health <= 0:
+            print("===========================================")
+            print(f"       YOU DEFEATED THE {self.enemy.name}")
+            print("===========================================")
+            return
 
-            print(f"\nYou attack the {enemy.name}")
-
-            if enemy.health <= 0:
-                print("===========================================")
-                print(f"       YOU DEFEATED THE {enemy.name}")
-                print("===========================================")
-                break
-
-            player.take_damage(enemy.damage)
-
-            print(f"{enemy.name} is attacking you")
-
-        elif choice == "2":
-            print("You cannot escape")
+        # enemy damage
+        self.player.take_damage(self.enemy.damage)
+        print(f"{self.enemy.name} is attacking you")

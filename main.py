@@ -1,7 +1,7 @@
 import os
-from combat import combat
-from enemies import GhostKnight, MiniBoss
-from act_2 import act_2
+from act_1 import Act1
+from act_2 import Act2
+# from act_3 import Act3
 from game_timer import GameTimer
 from player import Player
 
@@ -41,8 +41,17 @@ def main_menu():
 def start_game():
     os.system("cls")
     game_timer.start()
-    start_room()
-    hallway()
+
+    # Act 1
+    act_1 = Act1(player, game_timer)
+    act_1.start()
+
+    # Act 2
+    act_2 = Act2()
+    act_2.start()
+
+    # show how long it took
+    game_timer.show_time()
 
 
 def credits():
@@ -59,252 +68,5 @@ def credits():
     print("===========================================")
 
 
-def start_room():
-    os.system("cls")
-    has_key = False
-
-    print("===========================================")
-    print("               THE DARK ROOM")
-    print("===========================================")
-    print("You wake up in a dark room.")
-    print("You see a desk, a small box and a door.")
-    print("===========================================\n")
-
-    while True:
-
-        choices = ["Check the desk", "Check the box", "Open the door", "Exit"]
-
-        choices_number = 0
-
-        for item in choices:
-            choices_number += 1
-            print(f"{choices_number}. {item}")
-
-        print("-------------------------------------------")
-
-        choice = int(input("Make a choice: "))
-
-        if choice == 1:
-            check_desk()
-
-        elif choice == 2:
-            has_key = check_box(has_key)
-
-        elif choice == 3:
-            door_opened = open_door(has_key)
-
-            if door_opened == True:
-                return
-
-        elif choice == 4:
-            return
-
-
-def check_desk():
-    os.system("cls")
-
-    print("===========================================")
-    print("                 THE DESK")
-    print("===========================================")
-    print("You walk over to the desk.")
-    print("There is a letter for you on the desk.")
-    print("===========================================")
-
-    choice = input("Do you want to read the letter? (yes/no): ")
-
-    if choice == "yes":
-        print("Dit is een demo")
-    else:
-        print("You leave the letter alone.")
-
-
-def check_box(has_key):
-    os.system("cls")
-
-    print("===========================================")
-    print("                  THE BOX")
-    print("===========================================")
-    print("You walk over to the box.")
-
-    if has_key == True:
-        print("The box is empty. You already took the key.")
-        print("===========================================")
-        return has_key
-
-    print("You see a key in the box.")
-
-    choice = input("Do you want to take the key? (yes/no): ")
-
-    if choice == "yes":
-        has_key = True
-        print("You take the key.")
-
-    else:
-        print("You leave the key in the box.")
-
-    print("===========================================")
-
-    return has_key
-
-# # Thomas
-
-
-def open_door(has_key):
-    os.system("cls")
-
-    print("===========================================")
-    print("                 THE DOOR")
-    print("===========================================")
-    print("You walk to the door.")
-
-    choice = input("Do you want to open the door? (yes/no): ")
-
-    if choice == "yes" and has_key == True:
-        print("You open the door and enter the hallway.")
-        print("===========================================")
-        return True
-
-    elif choice == "yes":
-        print("You dont have the key, go find it.")
-        print("===========================================")
-        return False
-
-    else:
-        print("You leave the door alone.")
-        print("===========================================")
-        return False
-
-# # Thomas
-
-
-def hallway():
-    os.system("cls")
-
-    print("===========================================")
-    print("                  HALLWAY")
-    print("===========================================")
-    print("You enter the hallway.")
-    print("There are 3 different doors that you can choose from.")
-    print("===========================================\n")
-
-    while True:
-
-        choices = ["First door", "Second door", "Third door", "Exit"]
-
-        choices_number = 0
-
-        for item in choices:
-            choices_number += 1
-            print(f"{choices_number}. {item}")
-
-        print("-------------------------------------------")
-
-        choice = int(input("Choose a door: "))
-
-        if choice == 1:
-            First_door()
-
-        elif choice == 2:
-            Second_door()
-
-        elif choice == 3:
-            Third_door()
-
-        elif choice == 4:
-            game_timer.show_time()
-            exit()
-
-
-def First_door():
-    os.system("cls")
-
-    print("===========================================")
-    print("              THE FIRST DOOR")
-    print("===========================================")
-    print("You open the first door.")
-    print("Its a dark room that is faintly lit by candles.")
-    print("You walk into the room.")
-    print("The door behind you suddenly locks.")
-    print("At the end of the room you see a corpse.")
-    print("The corpse suddenly comes to life!")
-    print("===========================================")
-
-    combat(GhostKnight(), player)
-
-
-def Second_door():
-    os.system("cls")
-
-    print("===========================================")
-    print("              THE SECOND DOOR")
-    print("===========================================")
-    print("You open the second door.")
-    print("You walk into the room.")
-    print("There is writing on the wall.")
-    print("===========================================")
-
-    choice = input("Do you want to read the writing? (yes/no): ")
-
-    if choice == "yes":
-        print("-------------------------------------------")
-        print("Sometimes the way forward is backwards.")
-        print()
-        print("                    476")
-        print("-------------------------------------------")
-
-    else:
-        print("You ignore the writing.")
-
-
-def Third_door():
-    os.system("cls")
-
-    print("===========================================")
-    print("               THE THIRD DOOR")
-    print("===========================================")
-    print("You open the third door.")
-    print("You walk into the room.")
-    print("At the end of the room is a big door with some sort of lock.")
-    print("===========================================")
-
-    choice = input("Do you want to inspect the lock? (yes/no): ")
-
-    if choice == "yes":
-        print("-------------------------------------------")
-        print("The lock needs a 3 digit code.")
-        print("-------------------------------------------")
-
-        code = input("Enter the code: ")
-
-        if code == "674":
-            print("You hear a click.")
-            print("The lock opens.")
-
-            mini_boss()
-
-        else:
-            print("The code is incorrect.")
-
-    else:
-        print("You leave the lock alone.")
-
-
-def mini_boss():
-    os.system("cls")
-
-    print("===========================================")
-    print("                 MINI BOSS")
-    print("===========================================")
-    print("You enter a large room.")
-    print("The door slams shut behind you.")
-    print("Something is waiting for you...")
-    print("===========================================")
-
-    combat(MiniBoss(), player)
-
-    act_2()
-    game_timer.show_time()
-
-
 if __name__ == "__main__":
-    start_game()
+    main_menu()

@@ -16,17 +16,20 @@ class Enemy:
 
  # Name, min health, max health, min damage, max damage        # Name, min health, max health, min damage, max damage
 
+    # fight = Combat(player, ##############())
+    # fight.start()           ^enemy name^
+
 
 class GhostKnight(Enemy):
 
     def __init__(self):
-        super().__init__("Ghost_Knight", 15, 25, 3, 7)
+        super().__init__("Ghost Knight", 15, 25, 3, 7)
 
 
 class MiniBoss(Enemy):
 
     def __init__(self):
-        super().__init__("Mini_Boss", 40, 60, 8, 12)
+        super().__init__("Mini Boss", 40, 60, 8, 12)
 
 
 class Skeleton(Enemy):
