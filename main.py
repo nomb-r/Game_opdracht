@@ -2,6 +2,9 @@ import os
 from combat import combat
 from enemies import enemies
 from act_2 import act_2
+from game_timer import GameTimer
+
+game_timer = GameTimer()
 
 
 def main_menu():
@@ -35,6 +38,7 @@ def main_menu():
 
 def start_game():
     os.system("cls")
+    game_timer.start()
     start_room()
     hallway()
 
@@ -204,6 +208,10 @@ def hallway():
         elif choice == 3:
             Third_door()
 
+        elif choice == 4:
+            game_timer.show_time()
+            exit()
+
 
 def First_door():
     os.system("cls")
@@ -293,3 +301,8 @@ def mini_boss():
     combat("Mini_Boss")
 
     act_2()
+    game_timer.show_time()
+
+
+if __name__ == "__main__":
+    start_game()
