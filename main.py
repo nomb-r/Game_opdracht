@@ -1,5 +1,7 @@
 import os
 from combat import combat
+from enemies import enemies
+from act_2 import act_2
 
 
 def main_menu():
@@ -217,7 +219,7 @@ def First_door():
     print("The corpse suddenly comes to life!")
     print("===========================================")
 
-    combat("Ghost Knight")
+    combat("Ghost_Knight")
 
 
 def Second_door():
@@ -288,7 +290,6 @@ def mini_boss():
     print("Something is waiting for you...")
     print("===========================================")
 
-    combat("Mini_boss")
+    combat("Mini_Boss")
 
-
-main_menu()
+    act_2()

@@ -1,9 +1,9 @@
 enemies = {
-    "Ghost Knight": {
+    "Ghost_Knight": {
         "health": 20,
         "damage": 5
     },
-    "Mini Boss": {
+    "Mini_Boss": {
         "health": 50,
         "damage": 10
     },
