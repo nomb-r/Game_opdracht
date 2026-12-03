@@ -1,10 +1,12 @@
 import os
 from combat import combat
-from enemies import enemies
+from enemies import GhostKnight, MiniBoss
 from act_2 import act_2
 from game_timer import GameTimer
+from player import Player
 
 game_timer = GameTimer()
+player = Player(100, 10)
 
 
 def main_menu():
@@ -227,7 +229,7 @@ def First_door():
     print("The corpse suddenly comes to life!")
     print("===========================================")
 
-    combat("Ghost_Knight")
+    combat(GhostKnight(), player)
 
 
 def Second_door():
@@ -298,7 +300,7 @@ def mini_boss():
     print("Something is waiting for you...")
     print("===========================================")
 
-    combat("Mini_Boss")
+    combat(MiniBoss(), player)
 
     act_2()
     game_timer.show_time()

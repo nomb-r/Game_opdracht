@@ -1,6 +1,5 @@
 import os
 from combat import combat
-from enemies import enemies
 
 
 def act_2():

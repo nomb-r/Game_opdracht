@@ -1,15 +1,10 @@
-player_health = 100
-player_damage = 10
-    
+class Player:
 
-def get_health():
-    return player_health
+    def __init__(self, health, damage):
 
+        self.health = health
+        self.damage = damage
 
-def get_damage():
-    return player_damage
+    def take_damage(self, damage):
 
-
-def take_damage(damage):
-    global player_health
-    player_health -= damage
+        self.health -= damage
